@@ -1,0 +1,208 @@
+playwright:
+
+* it is introduced my microsoft in 2020
+* E2E testing is possible
+* its supports browser like ( chromium-microsoft browsers, Firefox-linux, Webkit-ios )
+* languages ( JS, TS, JAVA, PYTHON, C#, .NET )
+
+Advantages:
+
+* in playwright we have the autowaiting mechanism (30 sec / 30000 msec)
+* CDP -  Chrome devtools protocol (like its been directly connecting to the browser using CDP)
+* faster in execution than other tools (selenium)
+* in built retry mechanism
+* parallel exection is possible
+* cross browser testing
+* screen recording and screen shot is possible
+* API testing is possible
+
+
+npm => node package manager
+npx => node package executor
+
+Create new project cmd:
+
+npm init playwright@latest
+
+without auto installation we can create manually by:
+
+* Initializing NPM project (npm init -y)
+* Installing Playwright Test (npm install --save-dev @playwright/test)
+* Installing Types (npm install --save-dev @types/node)
+* Downloading browsers (npx playwright install)
+
+Inside that directory, you can run several commands:
+
+* Runs the end-to-end tests.
+  npx playwright test
+    
+* Starts the interactive UI mode.
+  npx playwright test --ui
+
+* Runs the tests only on Desktop Chrome.
+  npx playwright test --project=chromium
+
+* Runs the tests in a specific file.
+  npx playwright test example
+    
+* Runs the tests in debug mode.
+  npx playwright test --debug
+
+* Auto generate tests with Codegen.
+  npx playwright codegen
+    
+
+We suggest that you begin by typing:
+
+    npx playwright test
+
+
+default syntax:
+
+test ('title', async()=> {})
+
+Fixture:
+browser => Launch browser (jst used for launching the browser)
+context/browser context => Window (its been a called like incognito window its store all the session when the window is been closed the session storage or cookies will be erased)
+page => Tab 
+
+
+page methods:
+title()
+url()
+
+page navigator:
+goback()
+goforward()
+reload()
+
+screen shot syntax:
+page.screenshot({path:'D:\kaja\PlayWright Class\screenshot\fileName.formate'})
+
+we can take the screenshot by 3 methods :(full page, particular element, current view page)
+
+to show again the suggestion cmd : crt + space
+
+
+to launch particular browser context and page manual creation syntax:
+
+import {test, browserName} from '@playwright/test';
+
+test ("title", async()=>{
+
+ const browser = await browserName.launch();
+ const context = await browser.newcontext();
+ const page    = await context.newPage();
+
+})
+
+dom colour codes in Chrome
+
+tag name = pink
+attribute = orange/brown
+attributeName = blue
+text = black 
+
+Locators:
+
+id
+Class
+css
+xpath
+
+built in Locators
+
+
+* id --> we should use the # before the id value
+syntax ==> page.Locator("#twotabsearchtextbox")
+
+* class --> we should use the . before the id value
+syntax ==> page.Locator(".twotabsearchtextbox")
+
+* css --> 
+       ==> basic -->we should use like [atr = "value"] or tagname[atr = "value"]
+       ==> contains --> [atr *= "value"] or tagname[atr *= "value"]  * --> for the partial search word instead of big sentance
+       ==> starts-with --> [atr ^= "value"]
+       ==> ends-with --> [atr $= "value"]
+if we are going to interact we need to add await
+
+* xpath --> relative xpath, absolute xpath
+
+relative xpath
+synatx :
+basic ==> //tagname[@atr="value"];
+text ==> //tagname[text()="value"];
+conatins ==> //tagname[containes (@atr,"value")]
+            //tagname[containes (text(),"value")]
+        //*[containes (@atr,"value")] ==> search values in all type of tags.
+
+
+
+
+.fill("") --> used to fill are pass the value
+await page.Locator("#twotabsearchtextbox").fill("inputs")
+
+to slowdown the process in the config file under he uses type "slowmo:2000" its been delay for 2 sec before process the next step
+
+errors: 
+strict mode violation the given locator is not unique
+
+
+Built in Locators:
+
+* getByRole() ==> page.getByRole('role', {name: "Text"})
+* getByPlaceholder() ==> page.getByPlaceholder ("Placeholder-value")
+* getByTitile() ==> page.getByTitile("title-value")
+* getByAltText() ==> page.getByAltText("alt-value")
+* getByTestId() ==> page.getByTestId("test-id)
+* getByTest() ==> page.getByTest("text")
+* getByLable() ==> page.getByLable("lable-tag-text")
+
+
+Dropdowns:
+
+<select> 
+  <option>
+  <option>
+
+selectOption()
+select->Locator
+
+await page.locator('select-locator').selectOption(option)
+await page.selectOption('select-locator', option)
+
+options:
+value => {value: "value"} or "value"
+option => {option: "option"} or "option"
+index => {index: indexnumber}
+
+file handling:
+
+upload 
+setInputFiles()
+
+<input type='file>
+
+page.locator('upload-input-tag').setInputFiles('path')
+page.setInputFiles('upload-input-tag','path')
+
+
+"D:/kaja/PlayWright-Class/screenshot/amazon.png"
+"D:\\kaja\\PlayWright-Class\\screenshot\\amazon.png"
+
+ await page.setinputfiles("uploadfile", "D:\\kaja\\PlayWright-Class\\screenshot\\amazon.png")
+ await page.setinputfiles("uploadfile", [])  []--> denaotes likes remove the uplaoded files after uploaded
+ page.locator ('uplaod-input-tag').setInputfiles([])
+
+
+ Download:
+
+ await Promise.all([
+  page.waitForEvent('download'),
+  page.locator('#download-btn).click()
+ ])
+
+await downlaoded_file.SaveAs('path/filename.formate') => save with diffrent anme
+await downloaded_file.suggestFileName() => to get the default file name
+await downloaded_file.saveAs('path/' + await downloaded_file.suggestFileName() ) => save with default name
+
