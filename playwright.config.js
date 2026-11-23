@@ -27,7 +27,7 @@ export default defineConfig({
     headless: false,
     screenshot:'on',
     video:'off',
-    slowmo: 2000,
+    slowmo: 7000,
         navigationTimeout: 60_000, // page.goto / navigations: 60s
     actionTimeout: 15_000,
 
