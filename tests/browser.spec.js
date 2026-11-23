@@ -14,6 +14,7 @@ test ('open google', async()=>{
     await page.locator('#currentAddress').fill('test curent address');
     await page.locator('#permanentAddress').fill('test permanent address');
     await page.locator('#submit').click();
+    await page.setTimeout(5000);
 
 
 
