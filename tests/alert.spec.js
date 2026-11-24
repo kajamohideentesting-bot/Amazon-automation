@@ -24,7 +24,7 @@ test ('Handling Alert', async({page})=>{
     page.on('Dialog', async(Dialog)=>{
        console.log( Dialog.message());
         console.log(Dialog.type());
-        // await page.waitForTimeout(3000);
+        await page.waitForTimeout(4000);
         await Dialog.accept();
 
     })
