@@ -206,3 +206,30 @@ await downlaoded_file.SaveAs('path/filename.formate') => save with diffrent anme
 await downloaded_file.suggestFileName() => to get the default file name
 await downloaded_file.saveAs('path/' + await downloaded_file.suggestFileName() ) => save with default name
 
+
+Popup:
+
+- js alerts
+- general popups or DOM based popups
+
+JS alert:
+-browser level popups
+-can't inspect
+-can't inspect
+-page will be paused
+
+types of alert:
+Simple alert -> only Ok
+confirm alert -> Ok or Cancel
+prompt alert -> Text Box
+
+
+page.on('dialog',(Dialog)=>{})  ---> 'dialog' means event    (Dialog) means parameter
+
+
+methods:
+accept() => Click Ok
+dismiss() => Click Cancel 
+accept("input") => pass the input and click ok
+message() => fetch or return the message
+type() => returns the type of alert (simple->alert, confirm, prompt)
