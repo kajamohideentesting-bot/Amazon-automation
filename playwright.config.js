@@ -20,7 +20,10 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : undefined,
   workers: process.env.CI ? 1 : 1,
-  reporter: 'html',
+  reporter: [
+    ['html', { open: 'never' }],
+    ['allure-playwright', { resultsDir: 'allure-results' }]
+  ],
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
